@@ -47,7 +47,9 @@
     $("#year").textContent = new Date().getFullYear();
     $("#socials").innerHTML = Object.entries(SITE.socials || {}).filter(([, v]) => v)
       .map(([k, v]) => `<a href="${esc(v)}" target="_blank" rel="noopener">${esc(k)}</a>`).join("");
-    $("#wallNames").innerHTML = EXPERIENCE.map((b) => `<li><b>${esc(b.name)}</b><small>${esc(b.type)}</small></li>`).join("");
+    $("#wallNames").innerHTML = EXPERIENCE.map((b) => b.logo
+      ? `<li class="is-logo"><img src="${esc(b.logo)}" alt="${esc(b.name)}" /></li>`
+      : `<li><b>${esc(b.name)}</b><small>${esc(b.type || "")}</small></li>`).join("");
   }
 
   function initRotator() {

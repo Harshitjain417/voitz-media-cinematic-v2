@@ -542,3 +542,9 @@ main, footer { position: relative; z-index: 1; }
   .hero__line { white-space: nowrap; }
   .hero__sub { max-width: 900px; }
 }
+
+/* brand wall: logo cards */
+.wall__names li.is-logo { justify-content: center; min-width: 240px; height: 110px; padding: 20px 34px; }
+.wall__names li.is-logo img { display: block; height: 58px; width: auto; max-width: 200px; object-fit: contain; }
+.wall__names li.is-logo img[alt="Motilal Oswal"] { height: 74px; max-width: 220px; }
+@media (max-width: 700px) { .wall__names li.is-logo { min-width: calc(50% - 5px); height: 84px; padding: 14px; } .wall__names li.is-logo img { height: 40px; max-width: 100%; } }

@@ -29,8 +29,8 @@ window.SITE = {
    naming them publicly.
    --------------------------------------------------------- */
 window.EXPERIENCE = [
-  { name: "Motilal Oswal", type: "Brokerage & wealth" },
-  { name: "Vested Finance", type: "US-stocks investing app" }
+  { name: "Motilal Oswal", logo: "assets/logos/motilal.png" },
+  { name: "Vested Finance", logo: "assets/logos/vested.svg" }
 ];
 
 /* ---------------------------------------------------------
