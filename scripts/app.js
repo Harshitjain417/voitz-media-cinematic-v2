@@ -187,6 +187,7 @@
   /* ---------------- 5. case cards ---------------- */
   let panels = [];
   function initCases() {
+    if (!$("#cases")) return;
     $("#cases").innerHTML = CASES.map((c, i) => `
       <article class="ccard" style="--c:${c.color}">
         <div class="ccard__info">
@@ -286,7 +287,8 @@
     setTimeout(() => { renderCase(i); cp.body.classList.remove("fade"); }, 400);
   }
   function initPanel() {
-    cp.el = $("#cpanel"); cp.body = $("#cpBody"); cp.scroll = $("#cpScroll");
+    cp.el = $("#cpanel"); if (!cp.el) return;
+    cp.body = $("#cpBody"); cp.scroll = $("#cpScroll");
     $("#cpClose").addEventListener("click", closeCase);
     $("#cpNext").addEventListener("click", () => goCase(cp.idx + 1));
     addEventListener("keydown", (e) => {
