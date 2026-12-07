@@ -548,7 +548,7 @@ main, footer { position: relative; z-index: 1; }
 @property --rim { syntax: "<angle>"; inherits: false; initial-value: 20deg; }
 .wall__names { gap: 22px; }
 .wall__names li.is-logo {
-  --rim: 20deg; position: relative; min-width: 0; width: auto; height: auto; padding: 28px 36px; gap: 0;
+  --rim: 20deg; position: relative; min-width: 0; width: auto; height: auto; padding: 28px 36px; gap: 0; display: flex; align-items: center; justify-content: center;
   border-radius: 30px; border: 1.5px solid transparent;
   background:
     linear-gradient(150deg, #dcdcdc 0%, #d2d2d2 50%, #cacaca 100%) padding-box,
