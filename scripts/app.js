@@ -52,6 +52,7 @@
 
   function initRotator() {
     const el = $("#rot"), words = SITE.niches || ["brokerages"];
+    if (!el) return;
     let i = 0;
     el.textContent = words[0];
     setInterval(() => {
