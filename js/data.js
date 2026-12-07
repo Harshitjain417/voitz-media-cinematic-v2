@@ -30,13 +30,7 @@ window.SITE = {
    --------------------------------------------------------- */
 window.EXPERIENCE = [
   { name: "Motilal Oswal", type: "Brokerage & wealth" },
-  { name: "Angel One", type: "Trading app" },
-  { name: "Vested Finance", type: "US-stocks investing app" },
-  { name: "Tata Mutual Fund", type: "Asset manager" },
-  { name: "UTI Mutual Fund", type: "Asset manager" },
-  { name: "Kotak Neo", type: "Trading app" },
-  { name: "SBI Mutual Fund", type: "Asset manager" },
-  { name: "ICICI Direct", type: "Bank-backed brokerage" }
+  { name: "Vested Finance", type: "US-stocks investing app" }
 ];
 
 /* ---------------------------------------------------------
