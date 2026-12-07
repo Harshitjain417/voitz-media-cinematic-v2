@@ -48,7 +48,7 @@
     $("#socials").innerHTML = Object.entries(SITE.socials || {}).filter(([, v]) => v)
       .map(([k, v]) => `<a href="${esc(v)}" target="_blank" rel="noopener">${esc(k)}</a>`).join("");
     $("#wallNames").innerHTML = EXPERIENCE.map((b) => b.logo
-      ? `<li class="is-logo"><span class="wall__logo"><img src="${esc(b.logo)}" alt="${esc(b.name)}" /></span></li>`
+      ? `<li class="is-logo"><a class="wall__link" href="${esc(b.url || "#")}" target="_blank" rel="noopener" aria-label="${esc(b.name)}"><span class="wall__logo"><img src="${esc(b.logo)}" alt="${esc(b.name)}" /></span></a></li>`
       : `<li><b>${esc(b.name)}</b><small>${esc(b.type || "")}</small></li>`).join("");
   }
 

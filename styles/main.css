@@ -548,7 +548,7 @@ main, footer { position: relative; z-index: 1; }
 @property --rim { syntax: "<angle>"; inherits: false; initial-value: 20deg; }
 .wall__names { gap: 22px; }
 .wall__names li.is-logo {
-  --rim: 20deg; position: relative; min-width: 0; width: auto; height: auto; padding: 18px 34px; gap: 0; display: flex; align-items: center; justify-content: center;
+  --rim: 20deg; position: relative; min-width: 0; width: auto; height: auto; padding: 0; gap: 0; display: flex; flex-direction: row; align-items: center; justify-content: center;
   border-radius: 30px; border: 1.5px solid transparent;
   background:
     linear-gradient(150deg, #dcdcdc 0%, #d2d2d2 50%, #cacaca 100%) padding-box,
@@ -575,6 +575,8 @@ main, footer { position: relative; z-index: 1; }
     0 1px 1px rgba(0,0,0,.05), 0 14px 22px -8px rgba(0,0,0,.2), 0 40px 60px -26px rgba(0,0,0,.34),
     -8px -4px 48px rgba(255,255,255,1), 0 0 30px rgba(255,255,255,.7);
 }
+.wall__link { display: flex; align-items: center; justify-content: center; align-self: stretch; padding: 18px 34px; color: inherit; text-decoration: none; border-radius: inherit; cursor: pointer; }
+.wall__link:focus-visible { outline: 2px solid #161616; outline-offset: 4px; }
 .wall__logo { height: auto; display: flex; align-items: center; justify-content: center; }
 .wall__logo img { display: block; height: 44px; width: auto; max-width: 210px; object-fit: contain; }
 .wall__names li.is-logo:first-child .wall__logo img { height: 56px; }
@@ -582,7 +584,8 @@ main, footer { position: relative; z-index: 1; }
 .wall__names li.is-logo b { width: 100%; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.7); box-shadow: 0 -1px 0 rgba(0,0,0,.08); font-size: 15px; font-weight: 500; letter-spacing: .02em; color: #161616; text-align: center; }
 @media (prefers-reduced-motion: reduce) { .wall__names li.is-logo { transition: none; } }
 @media (max-width: 700px) {
-  .wall__names li.is-logo { width: auto; padding: 14px 20px; }
+  .wall__names li.is-logo { width: auto; }
+  .wall__link { padding: 14px 20px; }
   .wall__logo { height: auto; }
   .wall__logo img { height: 36px; max-width: 100%; }
   .wall__names li.is-logo:first-child .wall__logo img { height: 50px; }
