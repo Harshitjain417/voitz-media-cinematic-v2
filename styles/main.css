@@ -548,7 +548,7 @@ main, footer { position: relative; z-index: 1; }
 @property --rim { syntax: "<angle>"; inherits: false; initial-value: 20deg; }
 .wall__names { gap: 22px; }
 .wall__names li.is-logo {
-  --rim: 20deg; position: relative; min-width: 0; width: auto; height: auto; padding: 28px 36px; gap: 0; display: flex; align-items: center; justify-content: center;
+  --rim: 20deg; position: relative; min-width: 0; width: auto; height: auto; padding: 18px 34px; gap: 0; display: flex; align-items: center; justify-content: center;
   border-radius: 30px; border: 1.5px solid transparent;
   background:
     linear-gradient(150deg, #dcdcdc 0%, #d2d2d2 50%, #cacaca 100%) padding-box,
@@ -576,12 +576,12 @@ main, footer { position: relative; z-index: 1; }
     -8px -4px 48px rgba(255,255,255,1), 0 0 30px rgba(255,255,255,.7);
 }
 .wall__logo { height: auto; display: flex; align-items: center; justify-content: center; }
-.wall__logo img { display: block; height: 52px; width: auto; max-width: 210px; object-fit: contain; }
-.wall__names li.is-logo:first-child .wall__logo img { height: 74px; }
+.wall__logo img { display: block; height: 44px; width: auto; max-width: 210px; object-fit: contain; }
+.wall__names li.is-logo:first-child .wall__logo img { height: 56px; }
 .wall__names li.is-logo b { width: 100%; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.7); box-shadow: 0 -1px 0 rgba(0,0,0,.08); font-size: 15px; font-weight: 500; letter-spacing: .02em; color: #161616; text-align: center; }
 @media (prefers-reduced-motion: reduce) { .wall__names li.is-logo { transition: none; } }
 @media (max-width: 700px) {
-  .wall__names li.is-logo { width: auto; padding: 20px 22px; }
+  .wall__names li.is-logo { width: auto; padding: 14px 20px; }
   .wall__logo { height: auto; }
   .wall__logo img { height: 36px; max-width: 100%; }
   .wall__names li.is-logo:first-child .wall__logo img { height: 50px; }
