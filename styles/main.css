@@ -540,4 +540,5 @@ main, footer { position: relative; z-index: 1; }
 @media (min-width: 700px) {
   .hero__copy { max-width: 1320px; }
   .hero__line { white-space: nowrap; }
+  .hero__sub { max-width: 900px; }
 }
