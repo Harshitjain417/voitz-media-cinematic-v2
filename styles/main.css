@@ -578,6 +578,7 @@ main, footer { position: relative; z-index: 1; }
 .wall__logo { height: auto; display: flex; align-items: center; justify-content: center; }
 .wall__logo img { display: block; height: 44px; width: auto; max-width: 210px; object-fit: contain; }
 .wall__names li.is-logo:first-child .wall__logo img { height: 56px; }
+.wall__names li.is-logo:nth-child(3) .wall__logo img { height: 52px; }
 .wall__names li.is-logo b { width: 100%; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.7); box-shadow: 0 -1px 0 rgba(0,0,0,.08); font-size: 15px; font-weight: 500; letter-spacing: .02em; color: #161616; text-align: center; }
 @media (prefers-reduced-motion: reduce) { .wall__names li.is-logo { transition: none; } }
 @media (max-width: 700px) {

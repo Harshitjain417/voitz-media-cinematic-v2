@@ -30,7 +30,8 @@ window.SITE = {
    --------------------------------------------------------- */
 window.EXPERIENCE = [
   { name: "Motilal Oswal", logo: "assets/logos/motilal.png" },
-  { name: "Vested Finance", logo: "assets/logos/vested.svg" }
+  { name: "Vested Finance", logo: "assets/logos/vested.svg" },
+  { name: "Gravitas", logo: "assets/logos/gravitas.png" }
 ];
 
 /* ---------------------------------------------------------
