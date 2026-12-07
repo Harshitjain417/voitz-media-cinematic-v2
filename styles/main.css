@@ -543,8 +543,23 @@ main, footer { position: relative; z-index: 1; }
   .hero__sub { max-width: 900px; }
 }
 
-/* brand wall: logo cards */
-.wall__names li.is-logo { justify-content: center; min-width: 240px; height: 110px; padding: 20px 34px; }
-.wall__names li.is-logo img { display: block; height: 58px; width: auto; max-width: 200px; object-fit: contain; }
-.wall__names li.is-logo img[alt="Motilal Oswal"] { height: 74px; max-width: 220px; }
-@media (max-width: 700px) { .wall__names li.is-logo { min-width: calc(50% - 5px); height: 84px; padding: 14px; } .wall__names li.is-logo img { height: 40px; max-width: 100%; } }
+/* brand wall: logo cards (clean, solid, no texture or glow) */
+.wall__names { gap: 18px; }
+.wall__names li.is-logo { min-width: 0; width: 280px; height: auto; padding: 30px 28px 24px; gap: 18px; background: #fff; border: 1px solid rgba(14,15,17,.06); border-radius: 18px; box-shadow: 0 1px 2px rgba(14,15,17,.04), 0 18px 40px -22px rgba(14,15,17,.28); }
+.wall__names li.is-logo::before { display: none; }
+.wall__names li.is-logo:hover { background: #fff; transform: translateY(-4px); box-shadow: 0 1px 2px rgba(14,15,17,.04), 0 26px 50px -24px rgba(14,15,17,.34); }
+.wall__logo { height: 78px; display: flex; align-items: center; justify-content: center; }
+.wall__logo img { display: block; height: 52px; width: auto; max-width: 210px; object-fit: contain; }
+.wall__names li.is-logo:first-child .wall__logo img { height: 74px; }
+.wall__names li.is-logo b { width: 100%; padding-top: 16px; border-top: 1px solid rgba(14,15,17,.08); font-size: 15px; font-weight: 500; letter-spacing: .02em; color: var(--ink); text-align: center; }
+@media (max-width: 700px) {
+  .wall__names li.is-logo { width: calc(50% - 9px); padding: 20px 12px 16px; gap: 12px; }
+  .wall__logo { height: 54px; }
+  .wall__logo img { height: 36px; max-width: 100%; }
+  .wall__names li.is-logo:first-child .wall__logo img { height: 50px; }
+  .wall__names li.is-logo b { font-size: 13px; padding-top: 12px; }
+}
+/* logo cards sit above the page-wide grain so they stay clean; nav stays on top */
+.wall .wall__inner { z-index: 301; }
+.nav { z-index: 320; }
+main { z-index: auto; }
