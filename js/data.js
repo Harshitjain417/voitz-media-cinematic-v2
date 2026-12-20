@@ -31,7 +31,8 @@ window.SITE = {
 window.EXPERIENCE = [
   { name: "Motilal Oswal", url: "https://www.motilaloswal.com/", logo: "assets/logos/motilal.png" },
   { name: "Vested Finance", url: "https://vestedfinance.com/", logo: "assets/logos/vested.svg" },
-  { name: "Gravitas", url: "https://gravitas.trade/", logo: "assets/logos/gravitas.png" }
+  { name: "Gravitas", url: "https://gravitas.trade/", logo: "assets/logos/gravitas.png" },
+  { name: "RamMudra", url: "https://www.rammudra.com/", logo: "assets/logos/rammudra.png" }
 ];
 
 /* ---------------------------------------------------------
