@@ -24,6 +24,13 @@
   tabs.innerHTML = [["all", "All"], ...Object.entries(W.brands).map(([k, b]) => [k, b.name])]
     .map(([k, n]) => `<button type="button" data-k="${k}">${esc(n)}</button>`).join("");
   tabs.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { cur = b.dataset.k; build(); } });
+  // a brand card on the wall opens the work section filtered to that brand
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a.wall__link[data-k]"); if (!a) return;
+    e.preventDefault();
+    if (W.brands[a.dataset.k] || a.dataset.k === "all") { cur = a.dataset.k; build(); }
+    root.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
+  });
 
   /* ---------- ring ---------- */
   const ring = $("#ring"), view = $("#ringView"), phoneBox = $("#ringPhone");

@@ -29,10 +29,10 @@ window.SITE = {
    naming them publicly.
    --------------------------------------------------------- */
 window.EXPERIENCE = [
-  { name: "Motilal Oswal", url: "https://www.motilaloswal.com/", logo: "assets/logos/motilal.png" },
-  { name: "Vested Finance", url: "https://vestedfinance.com/", logo: "assets/logos/vested.svg" },
-  { name: "Gravitas", url: "https://gravitas.trade/", logo: "assets/logos/gravitas.png" },
-  { name: "RamMudra", url: "https://www.rammudra.com/", logo: "assets/logos/rammudra.png" }
+  { name: "Motilal Oswal", k: "motilal", logo: "assets/logos/motilal.png" },
+  { name: "Vested Finance", k: "vested", logo: "assets/logos/vested.svg" },
+  { name: "Gravitas", k: "gravitas", logo: "assets/logos/gravitas.png" },
+  { name: "RamMudra", k: "rammudra", logo: "assets/logos/rammudra.png" }
 ];
 
 /* ---------------------------------------------------------
