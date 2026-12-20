@@ -386,7 +386,7 @@
   }
   function initMagnetic() {
     if (!fine) return;
-    $(".pill, .nav__cta").forEach((el) => {
+    $$(".pill, .nav__cta").forEach((el) => {
       el.addEventListener("pointermove", (e) => {
         const r = el.getBoundingClientRect();
         el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.25}px, ${(e.clientY - r.top - r.height / 2) * 0.3}px)`;
@@ -406,7 +406,7 @@
   }
   function initWordReveal() {
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { threshold: 0.3 });
-    $(".light__title, .sky__title, .steps__title, .wall__title, .start__title, .foot__line").forEach((el) => {
+    $$(".light__title, .sky__title, .steps__title, .wall__title, .start__title, .foot__line").forEach((el) => {
       let i = 0;
       const walk = (node) => [...node.childNodes].forEach((ch) => {
         if (ch.nodeType === 3) {
@@ -441,7 +441,7 @@
       const r = wall.getBoundingClientRect();
       spot.style.setProperty("--sx", `${e.clientX - r.left}px`); spot.style.setProperty("--sy", `${e.clientY - r.top}px`);
     });
-    $("#wallNames li").forEach((li) => li.addEventListener("pointermove", (e) => {
+    $$("#wallNames li").forEach((li) => li.addEventListener("pointermove", (e) => {
       const r = li.getBoundingClientRect();
       li.style.setProperty("--lx", `${e.clientX - r.left}px`); li.style.setProperty("--ly", `${e.clientY - r.top}px`);
     }));

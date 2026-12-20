@@ -133,3 +133,25 @@ window.TESTIMONIALS = [
   { quote: "Fastest creative partner we've worked with, and the only one our compliance team asks for by name.", by: "Head of Content", org: "Brokerage" },
   { quote: "Our product finally looks as good as it works. The launch film paid for itself in a week.", by: "Founder & CEO", org: "B2B SaaS" }
 ];
+
+/* The work section. Add src (video), poster (image) and loop (short silent preview)
+   to an item and it shows the real video instead of the colour card. */
+window.WORK = {
+  brands: {
+    motilal: { name: "Motilal Oswal", c: ["#2b2a6b", "#3d3b8e"] },
+    vested: { name: "Vested Finance", c: ["#002852", "#0b3f78"] },
+    gravitas: { name: "Gravitas", c: ["#0f4a86", "#1c65ae"] },
+    rammudra: { name: "RamMudra", c: ["#561414", "#7c2020"] }
+  },
+  reels: [
+    { b: "motilal", t: "3 defence stocks" }, { b: "gravitas", t: "Bybit partnership" }, { b: "rammudra", t: "Kuberdev ka sona" },
+    { b: "motilal", t: "LIC bought 3 stocks" }, { b: "rammudra", t: "Diwali coin booking" }, { b: "gravitas", t: "Options, made simple" },
+    { b: "motilal", t: "How SIPs create revenue" }, { b: "rammudra", t: "Blessed gold" }, { b: "gravitas", t: "Copy trading" },
+    { b: "motilal", t: "Festive sales vs profit" }, { b: "rammudra", t: "Recycled gold" }, { b: "motilal", t: "Chip manufacturing in India" }
+  ],
+  longs: [
+    { b: "motilal", t: "5 surprising Q2 results", d: 320 }, { b: "vested", t: "US stocks ad", d: 70 },
+    { b: "motilal", t: "5 CDMO stocks", d: 300 }, { b: "vested", t: "ETFs explained", d: 340 },
+    { b: "motilal", t: "5 red flags", d: 240 }, { b: "motilal", t: "Top 5 wedding stocks", d: 280 }
+  ]
+};
