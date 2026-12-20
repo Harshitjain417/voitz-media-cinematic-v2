@@ -12,11 +12,10 @@
   };
   const bg = (x, i = 0) => `background:${W.brands[x.b].c[i % 2]}`;
   const brand = (x) => esc(W.brands[x.b].name);
-  const media = (x, full) => {
-    const src = full ? x.src : x.loop;
-    if (src) return `<video class="wm" src="${esc(src)}" ${x.poster ? `poster="${esc(x.poster)}"` : ""} playsinline ${full ? "" : "muted loop autoplay"}></video>`;
-    return x.poster ? `<img class="wm" src="${esc(x.poster)}" alt="" />` : "";
-  };
+  const file = (x, end) => esc(W.base + x.id + end);
+  // posters only at first; a full video is fetched when someone presses play
+  const img = (x) => `<img class="wm" src="${file(x, ".webp")}" alt="" loading="lazy" decoding="async" draggable="false" />`;
+  const film = (x) => `<video class="wm" src="${file(x, ".mp4")}" poster="${file(x, ".webp")}" preload="none" playsinline></video>`;
   const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
   /* ---------- tabs ---------- */
@@ -28,7 +27,7 @@
 
   /* ---------- ring ---------- */
   const ring = $("#ring"), view = $("#ringView"), phoneBox = $("#ringPhone");
-  let cards = [], off = 0, vel = 0, drag = null, hover = false, open = -1, pt = 0, pplay = false, R = 900, step = 260;
+  let cards = [], off = 0, vel = 0, drag = null, hover = false, open = -1, pplay = false, R = 900, step = 260;
   function measure() {
     const h = cards[0] ? cards[0].el.offsetHeight : 480;
     step = h * 0.5625 + Math.max(16, h * 0.05);
@@ -52,10 +51,22 @@
       const k = i % reels.length, x = reels[k], el = document.createElement("button");
       el.type = "button"; el.className = "rcard"; el.style.cssText = bg(x, i);
       if (i >= reels.length) { el.tabIndex = -1; el.setAttribute("aria-hidden", "true"); }
-      el.innerHTML = `${media(x)}<span class="rcard__p">${I.play}</span><span class="rcard__t"><b>${esc(x.t)}</b><span>${brand(x)}</span></span>`;
+      el.innerHTML = `${img(x)}<span class="rcard__p">${I.play}</span><span class="rcard__t"><b>${esc(x.t)}</b><span>${brand(x)}</span></span>`;
       el.addEventListener("click", (e) => { if (!moved || e.detail === 0) openPhone(k, el); });
       // keyboard focus brings the card to the front
       el.addEventListener("focus", () => { if (el.matches(":focus-visible")) { off = -i * step; vel = 0; place(); } view.scrollLeft = 0; });
+      if (!still && matchMedia("(hover: hover)").matches) {
+        let wait = 0;
+        el.addEventListener("pointerenter", () => {
+          wait = setTimeout(() => {
+            const v = document.createElement("video");
+            v.className = "wm rcard__loop"; v.muted = v.loop = v.playsInline = true; v.src = W.base + x.id + "-loop.mp4";
+            v.addEventListener("playing", () => v.classList.add("is-on"));
+            el.querySelector("img").after(v); v.play().catch(() => {});
+          }, 120);
+        });
+        el.addEventListener("pointerleave", () => { clearTimeout(wait); el.querySelectorAll("video").forEach((v) => v.remove()); });
+      }
       view.append(el);
       return { el };
     });
@@ -80,9 +91,10 @@
     const x = reels[open];
     phoneBox.hidden = false;
     $("#phoneScreen").style.cssText = bg(x, open);
-    $("#phoneScreen").innerHTML = `${media(x, true)}<button type="button" class="wplay"></button><span class="phone__cap"><b>${esc(x.t)}</b><span>${brand(x)}</span></span><span class="phone__bar"><i></i></span>`;
+    $("#phoneScreen").innerHTML = `${film(x)}<button type="button" class="wplay"></button><span class="phone__cap"><b>${esc(x.t)}</b><span>${brand(x)}</span></span><span class="phone__bar"><i></i></span>`;
     $("#phoneScreen .wplay").addEventListener("click", () => setPhone(!pplay));
-    pt = 0; setPhone(true);
+    setTl(false); setPhone(true);
+    $("#phoneScreen video").addEventListener("ended", () => setPhone(false));
   }
   function setPhone(on) {
     pplay = on;
@@ -121,7 +133,7 @@
 
   /* ---------- timeline ---------- */
   const screen = $("#tlScreen"), track = $("#tlTrack"), clipsEl = $("#tlClips"), head = $("#tlHead");
-  let clips = [], li = -1, lt = 0, lplay = !still, scrub = false;
+  let clips = [], li = -1, lt = 0, lplay = false, scrub = false;
   // the short ads still need a clip wide enough to grab, so widths follow the square root of the length
   function wave(seed) {
     let d = "", s = seed * 7919 + 11;
@@ -130,7 +142,7 @@
   }
   function buildTl() {
     if (!longs.length) { clips = []; return; }
-    clipsEl.innerHTML = longs.map((x, i) => `<div class="tl__clip" style="flex:${Math.sqrt(x.d).toFixed(2)} 1 0;${bg(x, i)}"><span>${esc(x.t)}</span>${wave(i + 1)}</div>`).join("");
+    clipsEl.innerHTML = longs.map((x, i) => `<div class="tl__clip" style="flex:${Math.sqrt(x.d).toFixed(2)} 1 0;${bg(x, i)} url(${file(x, "-strip.webp")}) 0 50% / auto 100%"><span>${esc(x.t)}</span>${wave(i + 1)}</div>`).join("");
     clips = [...clipsEl.children];
     li = -1; show(0, 0);
   }
@@ -139,13 +151,15 @@
     if (i !== li) {
       li = i; const x = longs[i];
       screen.style.cssText = bg(x, i);
-      screen.innerHTML = `${media(x, true)}<button type="button" class="wplay"></button><span class="tl__cap"><b>${esc(x.t)}</b><span>${brand(x)}</span></span><span class="tl__time"></span>`;
-      const v = $("#tlScreen video"); if (v) v.muted = true;
-      $("#tlScreen .wplay").addEventListener("click", () => { const w = $("#tlScreen video"); if (w) w.muted = false; setTl(!lplay); });
+      screen.innerHTML = `${film(x)}<button type="button" class="wplay"></button><span class="tl__cap"><b>${esc(x.t)}</b><span>${brand(x)}</span></span><span class="tl__time"></span>`;
+      const v = $("#tlScreen video");
+      // the picture follows the playhead even if it was moved before the file was ready
+      v.addEventListener("loadedmetadata", () => { if (lt > .1) v.currentTime = (lt / x.d) * v.duration; });
+      $("#tlScreen .wplay").addEventListener("click", () => setTl(!lplay));
       clips.forEach((c, j) => c.classList.toggle("is-on", j === i));
       track.setAttribute("aria-valuetext", x.t);
       setTl(lplay);
-    }
+    } else if (!t) { const v = $("#tlScreen video"); if (v.duration) v.currentTime = 0; if (lplay) v.play().catch(() => {}); }
     paint();
   }
   function setTl(on) {
@@ -159,14 +173,14 @@
     const c = clips[li], x = longs[li]; if (!c) return;
     pos = c.offsetLeft + (lt / x.d) * c.offsetWidth;
     head.style.transform = `translateX(${pos}px)`;
-    $("#tlScreen .tl__time").textContent = x.src ? `${mmss(lt)} / ${mmss(x.d)}` : "";
+    $("#tlScreen .tl__time").textContent = `${mmss(lt)} / ${mmss(x.d)}`;
     track.setAttribute("aria-valuenow", Math.round((pos / clipsEl.offsetWidth) * 100));
   }
   function seek(px) {
     px = clamp(px, 0, clipsEl.offsetWidth - 1);
     let i = clips.findIndex((c) => px < c.offsetLeft + c.offsetWidth + 4); if (i < 0) i = clips.length - 1;
     const c = clips[i]; show(i, clamp((px - c.offsetLeft) / c.offsetWidth, 0, .999) * longs[i].d);
-    const v = $("#tlScreen video"); if (v && v.duration) v.currentTime = (lt / longs[i].d) * v.duration;
+    const v = $("#tlScreen video"); if (v.duration) v.currentTime = (lt / longs[i].d) * v.duration; else if (v.preload === "none") { v.preload = "metadata"; v.load(); if (lplay) v.play().catch(() => {}); }
   }
   const at = (e) => e.clientX - clipsEl.getBoundingClientRect().left;
   track.addEventListener("pointerdown", (e) => { if (e.button) return; scrub = true; track.setPointerCapture(e.pointerId); seek(at(e)); });
@@ -184,8 +198,7 @@
   new IntersectionObserver(([e]) => {
     const was = seen; seen = e.isIntersecting;
     if (seen && !was) { last = performance.now(); requestAnimationFrame(tick); }
-    if (!seen) { if (pplay) setPhone(false); $$("video").forEach((v) => v.pause()); }
-    else { $$(".rcard video").forEach((v) => v.play().catch(() => {})); if (lplay) setTl(true); }
+    if (!seen) { if (pplay) setPhone(false); setTl(false); }
   }).observe(root);
   function tick(now) {
     if (!seen) return;
@@ -195,14 +208,13 @@
       else if (!hover && !still) { off -= d * .045; place(); }
     }
     if (pplay) {
-      const v = $("#phoneScreen video"), p = v ? (v.duration ? v.currentTime / v.duration : 0) : (pt = (pt + d / 12000) % 1);
+      const v = $("#phoneScreen video"), p = v && v.duration ? v.currentTime / v.duration : 0;
       $("#phoneScreen .phone__bar i").style.transform = `scaleX(${p})`;
     }
     if (lplay && !scrub && clips.length) {
       const v = $("#tlScreen video"), x = longs[li];
-      // colour cards run fast so the playhead is seen moving; real videos run in real time
-      const t = v ? (v.duration ? (v.currentTime / v.duration) * x.d : 0) : lt + d * .03;
-      if (t >= x.d - .05 || (v && v.ended)) show((li + 1) % longs.length, 0); else { lt = t; paint(); }
+      if (v.ended) show((li + 1) % longs.length, 0);
+      else if (v.duration && !v.seeking) { lt = (v.currentTime / v.duration) * x.d; paint(); }
     }
     requestAnimationFrame(tick);
   }

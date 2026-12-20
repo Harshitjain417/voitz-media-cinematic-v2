@@ -1,6 +1,6 @@
 /* THE WORK: curved reels ring that opens into a phone, and an editing timeline for long-form */
 .work { position: relative; z-index: 301; color: var(--ink); padding-block: clamp(20px, 4vw, 60px) clamp(110px, 14vw, 200px); overflow: hidden; }
-.work__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 40px; flex-wrap: wrap; }
+.work__head { display: grid; justify-items: start; gap: 22px; }
 .work__title { font-weight: 400; font-size: clamp(30px, 4vw, 60px); line-height: 1.08; letter-spacing: -.03em; }
 .work__tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 5px; border-radius: 26px; background: rgba(255,255,255,.5); box-shadow: inset 0 0 0 1px rgba(255,255,255,.8), 0 10px 24px -14px rgba(0,0,0,.3); }
 .work__tabs button { padding: 9px 17px; min-height: 40px; border-radius: 22px; font-size: 15px; font-weight: 400; color: rgba(14,15,17,.72); transition: background .25s, color .25s; }
@@ -12,6 +12,13 @@
 
 /* shared media fill */
 .wm { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.rcard__loop { opacity: 0; transition: opacity .25s; } .rcard__loop.is-on { opacity: 1; }
+/* keeps the titles readable on light frames */
+.rcard::after, .phone__screen::after, .tl__screen::after { content: ""; position: absolute; z-index: 1; inset: 48% 0 0; background: linear-gradient(transparent, rgba(10,11,14,.86) 52%, rgba(10,11,14,.96)); pointer-events: none; transition: opacity .35s; }
+.rcard__t, .rcard__p { z-index: 2; }
+.phone__cap, .tl__cap, .tl__time { transition: opacity .35s; }
+.is-playing::after, .is-playing > .phone__cap, .is-playing > .tl__cap, .is-playing > .tl__time { opacity: 0; }
+.tl__screen.is-playing:hover::after, .tl__screen.is-playing:hover > .tl__cap, .tl__screen.is-playing:hover > .tl__time { opacity: 1; }
 
 /* ring */
 .ring { --h: clamp(320px, 54vh, 540px); position: relative; height: calc(var(--h) * 1.42); margin-top: clamp(8px, 2vw, 24px); }
@@ -25,12 +32,12 @@
 .rcard__t { position: absolute; left: 20px; right: 20px; bottom: 20px; display: grid; gap: 5px; }
 .rcard__t b, .tl__cap b { font-weight: 400; font-size: 22px; line-height: 1.14; letter-spacing: -.015em; }
 .rcard__t span, .tl__cap span { font-size: 14px; opacity: .78; }
-.rcard__p { position: absolute; left: 18px; top: 18px; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.16); transition: background .25s, color .25s; }
+.rcard__p { position: absolute; left: 18px; top: 18px; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(14,15,17,.55); transition: background .25s, color .25s; }
 .rcard:hover .rcard__p { background: #f3f1ec; color: var(--ink); }
 .work svg { width: 20px; height: 20px; fill: currentColor; display: block; }
 
 /* phone */
-.phone { position: absolute; z-index: 5; left: 50%; top: 50%; height: calc(var(--h) * 1.3); aspect-ratio: 9 / 18.6; transform: translate(-50%, -50%); border-radius: 46px; border: 9px solid #101114; background: #101114; color: #f3f1ec; box-shadow: 0 50px 80px -34px rgba(0,0,0,.55), 0 14px 26px -12px rgba(0,0,0,.35); }
+.phone { position: absolute; z-index: 5; left: 50%; top: 50%; height: calc(var(--h) * 1.3); aspect-ratio: 403 / 702; transform: translate(-50%, -50%); border-radius: 46px; border: 9px solid #101114; background: #101114; color: #f3f1ec; box-shadow: 0 50px 80px -34px rgba(0,0,0,.55), 0 14px 26px -12px rgba(0,0,0,.35); }
 .phone__screen { position: absolute; inset: 0; border-radius: 37px; overflow: hidden; }
 .phone__isle { position: absolute; z-index: 3; top: 11px; left: 50%; width: 31%; height: 23px; margin-left: -15.5%; border-radius: 14px; background: #101114; }
 .phone__cap { position: absolute; z-index: 2; left: 20px; right: 20px; bottom: 42px; display: grid; gap: 4px; pointer-events: none; }
@@ -42,7 +49,7 @@
 .is-playing > .wplay { opacity: 0; } .is-playing:hover > .wplay, .is-playing > .wplay:focus-visible { opacity: 1; }
 .rnav { position: absolute; z-index: 6; top: 50%; width: 52px; height: 52px; margin-top: -26px; border-radius: 50%; display: grid; place-items: center; background: #f1f0ee; box-shadow: 0 10px 22px -10px rgba(0,0,0,.4); transition: transform .25s var(--ease); }
 .rnav:hover { transform: scale(1.06); } .rnav svg { width: 22px; height: 22px; }
-.rnav--p { left: calc(50% - var(--h) * .315 - 92px); } .rnav--n { left: calc(50% + var(--h) * .315 + 40px); } .rnav--x { left: calc(50% + var(--h) * .315 + 40px); top: calc(50% - var(--h) * .65 + 26px); }
+.rnav--p { left: calc(50% - var(--h) * .373 - 92px); } .rnav--n { left: calc(50% + var(--h) * .373 + 40px); } .rnav--x { left: calc(50% + var(--h) * .373 + 40px); top: calc(50% - var(--h) * .65 + 26px); }
 
 /* timeline */
 .tl { margin-top: clamp(40px, 6vw, 90px); }
@@ -53,6 +60,7 @@
 .tl__track { position: relative; margin-top: 44px; padding: 14px 0; touch-action: pan-y; cursor: ew-resize; user-select: none; -webkit-user-select: none; border-radius: 12px; }
 .tl__clips { display: flex; gap: 4px; }
 .tl__clip { position: relative; min-width: 0; height: 84px; border-radius: 10px; overflow: hidden; color: #f3f1ec; opacity: .42; transition: opacity .3s; }
+.tl__clip::before { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(10,11,14,.72), rgba(10,11,14,.28) 55%, rgba(10,11,14,.6)); }
 .tl__clip.is-on { opacity: 1; }
 .tl__clip span { position: absolute; left: 12px; right: 8px; top: 9px; font-size: 14px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tl__clip svg { position: absolute; left: 0; bottom: 8px; width: 100%; height: 34px; opacity: .5; }
@@ -64,7 +72,7 @@
   .work__tabs { border-radius: 24px; } .work__tabs button { padding: 8px 13px; min-height: 44px; font-size: 14px; }
   .ring { --h: clamp(320px, 54vh, 440px); }
   .rcard { border-radius: 18px; } .rcard__t b { font-size: 19px; }
-  .phone { border-radius: 40px; border-width: 7px; } .phone__screen { border-radius: 33px; }
+  .phone { height: calc(var(--h) * 1.12); border-radius: 40px; border-width: 7px; } .phone__screen { border-radius: 33px; }
   .rnav { width: 44px; height: 44px; margin-top: -22px; background: #fff; } .rnav--p { left: 8px; } .rnav--n, .rnav--x { left: auto; right: 8px; }
   .tl__clip { height: 60px; border-radius: 7px; } .tl__clip span { display: none; } .tl__clips { gap: 3px; } .tl__clip svg { bottom: 13px; }
   .wplay { width: 56px; height: 56px; margin: -28px; }

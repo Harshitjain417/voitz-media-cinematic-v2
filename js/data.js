@@ -134,9 +134,12 @@ window.TESTIMONIALS = [
   { quote: "Our product finally looks as good as it works. The launch film paid for itself in a week.", by: "Founder & CEO", org: "B2B SaaS" }
 ];
 
-/* The work section. Add src (video), poster (image) and loop (short silent preview)
-   to an item and it shows the real video instead of the colour card. */
+/* The work section. Every item has an id; its files live in WORK.base:
+   <id>.mp4 (full video), <id>.webp (poster), reels also <id>-loop.mp4 (4 s hover preview),
+   long-form also <id>-strip.webp (frames for the timeline). d = length in seconds.
+   Change base to the video host's address when the files move there. */
 window.WORK = {
+  base: "assets/work/",
   brands: {
     motilal: { name: "Motilal Oswal", c: ["#2b2a6b", "#3d3b8e"] },
     vested: { name: "Vested Finance", c: ["#002852", "#0b3f78"] },
@@ -144,14 +147,18 @@ window.WORK = {
     rammudra: { name: "RamMudra", c: ["#561414", "#7c2020"] }
   },
   reels: [
-    { b: "motilal", t: "3 defence stocks" }, { b: "gravitas", t: "Bybit partnership" }, { b: "rammudra", t: "Kuberdev ka sona" },
-    { b: "motilal", t: "LIC bought 3 stocks" }, { b: "rammudra", t: "Diwali coin booking" }, { b: "gravitas", t: "Options, made simple" },
-    { b: "motilal", t: "How SIPs create revenue" }, { b: "rammudra", t: "Blessed gold" }, { b: "gravitas", t: "Copy trading" },
-    { b: "motilal", t: "Festive sales vs profit" }, { b: "rammudra", t: "Recycled gold" }, { b: "motilal", t: "Chip manufacturing in India" }
+    { b: "motilal", t: "3 undervalued stocks", id: "mo-undervalued" },
+    { b: "rammudra", t: "14 lakh coins of Kuber", id: "rm-kuber" },
+    { b: "gravitas", t: "Options, made simple", id: "gravitas" },
+    { b: "motilal", t: "LIC bought 3 stocks", id: "mo-lic" },
+    { b: "rammudra", t: "What backs your gold", id: "rm-peeche" },
+    { b: "motilal", t: "The businesses behind one order", id: "mo-business" },
+    { b: "rammudra", t: "Recycled gold", id: "rm-recycled" },
+    { b: "motilal", t: "3 defence stocks", id: "mo-defence" }
   ],
   longs: [
-    { b: "motilal", t: "5 surprising Q2 results", d: 320 }, { b: "vested", t: "US stocks ad", d: 70 },
-    { b: "motilal", t: "5 CDMO stocks", d: 300 }, { b: "vested", t: "ETFs explained", d: 340 },
-    { b: "motilal", t: "5 red flags", d: 240 }, { b: "motilal", t: "Top 5 wedding stocks", d: 280 }
+    { b: "motilal", t: "5 red flags", id: "mo-redflags", d: 675.9 },
+    { b: "vested", t: "Why own US stocks", id: "vested-ad", d: 64 },
+    { b: "motilal", t: "5 surprising Q2 results", id: "mo-q2", d: 743.5 }
   ]
 };
