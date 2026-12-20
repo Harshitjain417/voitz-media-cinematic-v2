@@ -76,20 +76,11 @@ em { font-family: var(--serif); font-style: italic; font-weight: 300; letter-spa
 .nav__cta { justify-self: end; display: inline-flex; align-items: center; gap: 12px; height: 40px; padding: 0 5px 0 14px; border-radius: 10px; background: var(--paper); color: var(--ink); font-size: 14px; font-weight: 400; }
 .nav__cta b { width: 30px; height: 30px; border-radius: 7px; background: var(--ink); color: var(--paper); display: grid; place-items: center; font-weight: 400; }
 /* scrolled: everything gathers into one centred pill */
-.nav.is-pill {
-  display: flex; align-items: center; gap: 22px;
-  left: 50%; right: auto; top: 12px; transform: translateX(-50%);
-  padding: 6px 6px 6px 16px; border-radius: 14px;
-  background: rgba(14,15,17,.62); border: 1px solid var(--line);
-  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-  animation: pillIn .6s var(--ease);
-}
-@keyframes pillIn { from { opacity: 0; transform: translate(-50%, -12px); } }
-.nav.is-pill .nav__logo { order: 0; font-size: 22px; }
-.nav.is-pill .nav__list { order: 1; flex-direction: row; gap: 20px; }
-.nav.is-pill .nav__cta { order: 2; }
-.nav.is-pill .nav__full { display: none; }
-.nav.is-pill .nav__short { display: inline; }
+/* after the first screen only the "Get in touch" button stays, exactly where it was */
+.nav { pointer-events: none; }
+.nav a { pointer-events: auto; }
+.nav__list, .nav__logo { transition: opacity .35s var(--ease), visibility .35s; }
+.nav.is-scrolled .nav__list, .nav.is-scrolled .nav__logo { opacity: 0; visibility: hidden; }
 
 /* ---------- 1. hero ---------- */
 .hero { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; display: grid; place-items: center; text-align: center; }
@@ -283,7 +274,6 @@ em { font-family: var(--serif); font-style: italic; font-weight: 300; letter-spa
   .nav { grid-template-columns: auto 1fr; }
   .nav__list { display: none; }
   .nav__logo { justify-self: start; }
-  .nav.is-pill .nav__list { display: none; }
   .light__head { left: var(--g); right: var(--g); top: 90px; max-width: none; }
   .light__desc { left: var(--g); right: var(--g); bottom: 40px; max-width: none; text-align: center; }
   .ccard, .ccard:nth-child(even) { grid-template-columns: 1fr; }
@@ -316,7 +306,6 @@ em { font-family: var(--serif); font-style: italic; font-weight: 300; letter-spa
 .light__head { top: auto; bottom: 80px; }
 @media (max-width: 900px) { .light__head { top: 84px; bottom: auto; } }
 .wall { background: linear-gradient(180deg, #cbc9c9 0%, #dedadb 22%, #eae8e8 45%, #eeecec 100%); }
-.nav.is-pill { background: rgba(14,15,17,.8); }
 .cpanel__bar { background: linear-gradient(180deg, rgba(14,15,17,.92) 40%, rgba(14,15,17,0)); padding-bottom: 26px; }
 @media (max-width: 900px) { .ccard:nth-child(n) .ccard__panel { order: -1; } }
 @media (max-width: 600px) { .light__item { font-size: 6.6vw; } }

@@ -328,7 +328,7 @@
   /* ---------------- master loop ---------------- */
   function loop() {
     const vh = innerHeight, y = scrollY;
-    $("#nav").classList.toggle("is-pill", y > vh * 0.55);
+    $("#nav").classList.toggle("is-scrolled", y > 60);
     const hp = clamp(y / vh);
     const hero = $("#hero");
     hero.style.setProperty("--hy", hp.toFixed(3));
