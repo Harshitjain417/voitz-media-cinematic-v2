@@ -27,7 +27,7 @@
 
   /* ---------- ring ---------- */
   const ring = $("#ring"), view = $("#ringView"), phoneBox = $("#ringPhone");
-  let cards = [], off = 0, vel = 0, drag = null, hover = false, open = -1, pplay = false, R = 900, step = 260;
+  let cards = [], off = 0, vel = 0, drag = null, open = -1, pplay = false, R = 900, step = 260;
   function measure() {
     const h = cards[0] ? cards[0].el.offsetHeight : 480;
     step = h * 0.5625 + Math.max(16, h * 0.05);
@@ -39,10 +39,28 @@
     cards.forEach((c, i) => {
       const s = ((i * step + off + L / 2) % L + L) % L - L / 2, a = s / R;
       const on = Math.abs(a) < 1.15;
+      c.on = on;
       c.el.style.visibility = on ? "visible" : "hidden";
       if (on) c.el.style.transform = `translateZ(${R}px) rotateY(${-a}rad) translateZ(${-R}px)`;
     });
   }
+  // cards facing the viewer play their short silent loop; the rest stay paused
+  let ringSeen = false;
+  function loops() {
+    cards.forEach((c) => {
+      const want = c.on && ringSeen && open < 0 && !still;
+      if (want && !c.v) {
+        const v = c.v = document.createElement("video");
+        v.className = "wm rcard__loop"; v.muted = v.loop = v.playsInline = true; v.src = W.base + c.x.id + "-loop.mp4";
+        v.addEventListener("playing", () => v.classList.add("is-on"), { once: true });
+        c.el.querySelector("img").after(v);
+      }
+      if (!c.v || want === c.going) return;
+      c.going = want;
+      want ? c.v.play().catch(() => { c.going = false; }) : c.v.pause();
+    });
+  }
+  new IntersectionObserver(([e]) => { ringSeen = e.isIntersecting; loops(); }).observe(ring);
   function buildRing() {
     view.innerHTML = "";
     if (!reels.length) return;
@@ -55,20 +73,8 @@
       el.addEventListener("click", (e) => { if (!moved || e.detail === 0) openPhone(k, el); });
       // keyboard focus brings the card to the front
       el.addEventListener("focus", () => { if (el.matches(":focus-visible")) { off = -i * step; vel = 0; place(); } view.scrollLeft = 0; });
-      if (!still && matchMedia("(hover: hover)").matches) {
-        let wait = 0;
-        el.addEventListener("pointerenter", () => {
-          wait = setTimeout(() => {
-            const v = document.createElement("video");
-            v.className = "wm rcard__loop"; v.muted = v.loop = v.playsInline = true; v.src = W.base + x.id + "-loop.mp4";
-            v.addEventListener("playing", () => v.classList.add("is-on"));
-            el.querySelector("img").after(v); v.play().catch(() => {});
-          }, 120);
-        });
-        el.addEventListener("pointerleave", () => { clearTimeout(wait); el.querySelectorAll("video").forEach((v) => v.remove()); });
-      }
       view.append(el);
-      return { el };
+      return { el, x, v: null, on: false };
     });
     measure();
   }
@@ -82,8 +88,6 @@
   });
   const drop = () => { drag = null; view.classList.remove("is-drag"); };
   addEventListener("pointerup", drop); addEventListener("pointercancel", drop);
-  view.addEventListener("pointerenter", (e) => (hover = e.pointerType === "mouse"));
-  view.addEventListener("pointerleave", () => (hover = false));
 
   /* ---------- phone ---------- */
   let opener = null;
@@ -116,7 +120,7 @@
   }
   function closePhone() {
     if (open < 0) return;
-    open = -1; pplay = false; hover = false; ring.classList.remove("is-open"); $("#phoneScreen").innerHTML = ""; phoneBox.hidden = true;
+    open = -1; pplay = false; ring.classList.remove("is-open"); $("#phoneScreen").innerHTML = ""; phoneBox.hidden = true;
     if (opener && opener.isConnected) opener.focus({ preventScroll: true });
   }
   const go = (d) => { open = (open + d + reels.length) % reels.length; drawPhone(); };
@@ -203,9 +207,10 @@
   function tick(now) {
     if (!seen) return;
     const d = Math.min(50, now - last); last = now;
-    if (reels.length && open < 0 && !drag) {
-      if (Math.abs(vel) > .01) { off += vel * d; vel *= Math.pow(.995, d); place(); }
-      else if (!hover && !still) { off -= d * .045; place(); }
+    if (reels.length && ringSeen) {
+      // always turning; a flick adds speed on top and fades out
+      if (!drag) { off += (vel - (still ? 0 : .045)) * d; vel *= Math.pow(.995, d); place(); }
+      loops();
     }
     if (pplay) {
       const v = $("#phoneScreen video"), p = v && v.duration ? v.currentTime / v.duration : 0;
