@@ -357,6 +357,9 @@
       const top = l.sec.getBoundingClientRect().top;
       return clamp((vh * 0.5 + F - top) / (2 * F));
     });
+    // the lamp fades out as "See it in motion" comes up
+    const rec = stage.layers.find((l) => l.el.dataset.for === "record"), wk = document.getElementById("work");
+    if (rec && wk) rec.el.firstElementChild.style.opacity = clamp((wk.getBoundingClientRect().top - vh * 0.3) / (vh * 0.5)).toFixed(3);
     let covered = false;
     for (let i = ops.length - 1; i >= 0; i--) {
       const el = stage.layers[i].el;
