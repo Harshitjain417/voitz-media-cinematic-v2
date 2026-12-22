@@ -430,9 +430,7 @@ em { font-weight: 400; }
 .wr { display: inline-block; opacity: 0; transform: translateY(.35em); filter: blur(8px); transition: opacity .8s var(--ease), transform .9s var(--ease), filter .8s var(--ease); transition-delay: calc(var(--i) * 45ms); }
 .is-in .wr { opacity: 1; transform: none; filter: none; }
 
-/* hero follows the mouse */
-.hero__img { translate: calc(var(--px, 0) * -18px) calc(var(--py, 0) * -12px); transition: translate .8s var(--ease); }
-.hero__copy { translate: calc(var(--px, 0) * 10px) calc(var(--py, 0) * 8px); transition: translate .8s var(--ease); }
+
 
 /* case panels tilt toward the cursor on hover */
 .ccard__panel { transform: rotateX(calc(var(--tilt, 1) * 22deg + var(--ry, 0deg))) rotateY(calc(var(--tilt, 1) * var(--ty, -14deg) + var(--rx, 0deg))) rotateZ(calc(var(--tilt, 1) * var(--tz, 4deg))) scale(calc(1 - var(--tilt, 1) * .08)); transition: box-shadow .4s; }

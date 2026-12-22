@@ -397,12 +397,6 @@
   function initHeroParallax() {
     if (!fine) return;
     const hero = $("#hero"), root = document.documentElement;
-    hero.addEventListener("pointermove", (e) => {
-      // set on the root so both the hero copy and its stage image can read it
-      root.style.setProperty("--px", (e.clientX / innerWidth - 0.5).toFixed(3));
-      root.style.setProperty("--py", (e.clientY / innerHeight - 0.5).toFixed(3));
-    });
-    hero.addEventListener("pointerleave", () => { root.style.setProperty("--px", 0); root.style.setProperty("--py", 0); });
   }
   function initWordReveal() {
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { threshold: 0.3 });
