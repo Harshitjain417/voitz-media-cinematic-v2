@@ -439,6 +439,7 @@ em { font-weight: 400; }
 
 /* lamp-light spotlight on the track record wall */
 .wall__spot { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(520px circle at var(--sx, 50%) var(--sy, 30%), rgba(255, 236, 200, .55), transparent 65%); opacity: 0; transition: opacity .5s; mix-blend-mode: soft-light; }
+.wall__spot { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 40%, #000 85%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 40%, #000 85%, transparent 100%); }
 .wall:hover .wall__spot { opacity: 1; }
 .wall__names li { position: relative; overflow: hidden; }
 .wall__names li::before { content: ""; position: absolute; inset: 0; background: radial-gradient(160px circle at var(--lx, 50%) var(--ly, 50%), rgba(241,194,125,.35), transparent 70%); opacity: 0; transition: opacity .3s; }
