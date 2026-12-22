@@ -357,9 +357,6 @@
       const top = l.sec.getBoundingClientRect().top;
       return clamp((vh * 0.5 + F - top) / (2 * F));
     });
-    // the wall photo follows the page once its section reaches the top
-    const rec = stage.layers.find((l) => l.el.dataset.for === "record");
-    if (rec) rec.el.firstElementChild.style.setProperty("--wy", `${Math.min(0, rec.sec.getBoundingClientRect().top)}px`);
     let covered = false;
     for (let i = ops.length - 1; i >= 0; i--) {
       const el = stage.layers[i].el;
