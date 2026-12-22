@@ -3,24 +3,26 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Voitz Media | Finance & Fintech Video Production</title>
-  <meta name="description" content="Voitz Media is a creative video studio for finance and fintech brands. Calm, cinematic stories that make complex products feel effortless." />
+  <title>Voitz Media | Creative Video Studio for Finance and SaaS</title>
+  <meta name="description" content="Voitz Media is a creative video studio for US finance, fintech and SaaS brands. Calm, cinematic stories that make complex products feel effortless." />
   <meta name="theme-color" content="#0e0f11" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230e0f11'/%3E%3Ctext x='30' y='44' font-family='Arial' font-weight='600' font-size='34' text-anchor='middle' fill='%23f3f1ec'%3Ev%3C/text%3E%3Ccircle cx='47' cy='42' r='4' fill='%23f1c27d'/%3E%3C/svg%3E" />
-
-
-
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,300;1,6..72,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles/main.css" />
   <link rel="stylesheet" href="styles/work.css" />
-<link rel="stylesheet" href="styles/fonts.css"><link rel="stylesheet" href="styles/v3.css"><meta property="og:title" content="Voitz Media | Finance & Fintech Video Production"><meta property="og:description" content="Voitz Media is a creative video studio for finance and fintech brands. Calm, cinematic stories that make complex products feel effortless."><meta property="og:type" content="website"></head>
+</head>
 <body>
   <div class="texture" aria-hidden="true"></div>
   <div class="cursor" id="cursor" aria-hidden="true"><span id="cursorLabel"></span></div>
 
   <!-- ============ NAV: spread at top, morphs into a floating pill ============ -->
   <header class="nav" id="nav">
-    <button class="menu" aria-expanded="false" aria-controls="links">☰ &nbsp; Menu</button>
-<nav class="nav__list" id="links" aria-label="Main"><a href="work.html">Work</a><a href="services.html">Services</a><a href="studio.html">Studio</a><a href="#steps">Process</a><a href="studio.html#faq">FAQ</a></nav>
+    <nav class="nav__list" aria-label="Main">
+      <a href="#light">What we make</a>
+      <a href="#steps">Process</a>
+    </nav>
     <a href="#top" class="nav__logo" aria-label="Voitz Media home"><span class="nav__full">voitz media</span><span class="nav__short">v</span><i>.</i></a>
     <a href="#start" class="nav__cta"><span>Get in touch</span><b aria-hidden="true">›</b></a>
   </header>
@@ -44,10 +46,9 @@
     <!-- ============ 1. HERO · chair on the hill ============ -->
     <section class="hero" id="hero">
       <div class="hero__copy" id="heroCopy">
-        <p class="kicker">Video editing &amp; motion design for finance and fintech</p>
+        <p class="kicker">Creative Post-Production exclusively for the financial industry</p>
         <h1 class="hero__title">Complex finance,<br /><span class="hero__line">simplified through <em>motion</em>.</span></h1>
-        <p class="hero__sub">We turn market research, product demos and expert interviews into films your audience can follow.</p>
-<div class="actions"><button class="watch" data-reel><i aria-hidden="true"></i> Watch reel &nbsp; · &nbsp; 0:45</button><a href="#work">Explore work ↓</a></div>
+        <p class="hero__sub">We get finance right. The cherry on top? We're obsessively choosy about every frame, design and animation, and we turn complex finance into visuals so unique and beautiful you never imagined them.</p>
       </div>
     </section>
 
@@ -55,7 +56,7 @@
     <section class="wall" id="record">
       <div class="wall__spot" id="wallSpot" aria-hidden="true"></div>
       <div class="wrap wall__inner">
-        <h2 class="wall__title">Our work for finance brands in India.</h2>
+        <h2 class="wall__title">We've created content for India's biggest finance brands.</h2>
         <ul class="wall__names" id="wallNames"></ul>
       </div>
     </section>
@@ -63,7 +64,7 @@
     <!-- ============ THE WORK · reels ring + editing timeline ============ -->
     <section class="work" id="work">
       <div class="wrap work__head">
-        <h2 class="work__title">See it in motion.</h2><a class="more" href="work.html">Browse all 11 films ↗</a>
+        <h2 class="work__title">See it in motion.</h2>
         <div class="work__tabs" id="workTabs" role="group" aria-label="Filter by brand"></div>
       </div>
       <div id="workReels">
@@ -106,7 +107,7 @@
           <h2 class="light__title">Everything we make is built to stand <em>in the light.</em></h2>
         </div>
         <div class="light__mask"><div class="light__reel" id="lightReel"></div></div>
-        <p class="light__desc" id="lightDesc"></p><a class="more" href="services.html">Services &amp; engagement options ↗</a>
+        <p class="light__desc" id="lightDesc"></p>
       </div>
     </section>
 
@@ -138,16 +139,17 @@
     <section class="start" id="start">
       <div class="wrap start__inner">
         <p class="kicker">Start here</p>
-        <h2 class="start__title">Tell us about<br /><em>your next film.</em></h2>
-        <p class="start__sub">Start with a project brief or request a free sample edit. We take on four sample projects each month.</p>
+        <h2 class="start__title">Send us one raw video.<br /><em>We'll edit it for free.</em></h2>
+        <p class="start__sub">Book a 20-minute call, pick one video that matters, and get a finished edit in 72 hours. No contract. Four brands a month.</p>
         <div class="start__ctas">
-          <a class="pill pill--dark" href="contact.html">Start a project <b>›</b></a><a class="pill" href="contact.html?sample">Free sample</a>
+          <a class="pill pill--dark js-booking" href="#" target="_blank" rel="noopener">Book a free sample edit <b>›</b></a>
+          <a class="pill js-email" href="#">Email us</a>
         </div>
-        <p class="start__email">or write to <a class="js-email" href="mailto:hello@voitzmedia.studio">hello@voitzmedia.studio</a></p>
+        <p class="start__email">or write to <span class="js-email-text">hello@voitzmedia.studio</span></p>
         <div class="start__clocks">
           <span>New York <b id="cNY">--</b></span>
           <span>San Francisco <b id="cSF">--</b></span>
-          <span>India <b id="cIN">--</b></span>
+          <span>Our studio <b id="cIN">--</b></span>
         </div>
       </div>
     </section>
@@ -158,7 +160,7 @@
     <div class="foot__inner wrap">
       <p class="foot__line">Sit back.<br /><em>We've got the edit.</em></p>
       <div class="foot__word">voitz media<i>.</i></div>
-      <nav class="bottom"><a href="work.html">Films</a><a href="services.html">Services</a><a href="studio.html">Studio</a><a href="studio.html#faq">FAQ</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav><div class="foot__bar">
+      <div class="foot__bar">
         <span>© <span id="year"></span> Voitz Media</span>
         <div class="foot__soc" id="socials"></div>
         <a href="#top">Back to top ↑</a>
@@ -169,5 +171,5 @@
   <script src="js/data.js"></script>
   <script src="scripts/app.js"></script>
   <script src="scripts/work.js"></script>
-<dialog id="player"><button aria-label="Close showreel">Close ×</button><video playsinline controls aria-label="Silent studio showreel"></video></dialog><script src="scripts/v3.js"></script></body>
+</body>
 </html>
