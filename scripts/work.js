@@ -1,4 +1,4 @@
-/* The work section: curved reels ring + phone player, and the moving long-form row */
+/* The work section: curved reels ring + phone player, and the long-form grid */
 (() => {
   const W = window.WORK, root = document.getElementById("work");
   if (!W || !root) return;
@@ -140,57 +140,39 @@
     else if (ring.contains(document.activeElement) && e.key === "ArrowLeft") go(-1);
   });
 
-  /* ---------- long-form: a row that never stops moving ---------- */
-  const lview = $("#longsView"), row = $("#longsRow"), film_ = $("#film");
-  let loff = 0, lvel = 0, ldrag = null, lmoved = false, lset = 0;
+  /* ---------- long-form: three films to a row ---------- */
+  const row = $("#longsRow"), film_ = $("#film");
+  let lcards = [], lseen = false;
   function buildLongs() {
-    lset = 0; loff = 0; lvel = 0; row.style.transform = "";
-    const solo = longs.length === 1;
-    row.classList.toggle("is-solo", solo); row.classList.toggle("wrap", solo);
-    if (!longs.length) { row.innerHTML = ""; return; }
-    // enough copies to fill a very wide screen while one full set slides out
-    const n = solo ? 1 : longs.length * (1 + Math.ceil(9 / longs.length));
-    row.innerHTML = Array.from({ length: n }, (_, i) => {
-      const k = i % longs.length, x = longs[k];
-      return `<button type="button" class="lcard" data-i="${k}" style="${bg(x, k)}"${i >= longs.length ? ' tabindex="-1" aria-hidden="true"' : ""}>${img(x)}<span class="rcard__p">${I.play}</span><span class="lcard__t"><span>${brand(x)}</span><b>${esc(x.t)}</b></span></button>`;
-    }).join("");
-    if (!solo) sizeLongs();
+    row.innerHTML = longs.map((x, i) => `<button type="button" class="lcard" data-i="${i}" style="${bg(x, i)}">${img(x)}<span class="rcard__p">${I.play}</span><span class="lcard__t"><span>${brand(x)}</span><b>${esc(x.t)}</b></span></button>`).join("");
+    lcards = [...row.children].map((el, i) => ({ el, x: longs[i], v: null }));
+    longLoops();
   }
-  // width of one full set of films, so the jump back is invisible
-  function sizeLongs() {
-    const a = row.children[0], b = row.children[longs.length];
-    lset = a && b ? b.offsetLeft - a.offsetLeft : 0; placeLongs();
+  // every film on screen plays a short silent cut
+  function longLoops() {
+    const want = lseen && !film_.open && !still;
+    lcards.forEach((c) => {
+      if (want && !c.v) {
+        const v = c.v = document.createElement("video");
+        v.className = "wm rcard__loop"; v.muted = v.loop = v.playsInline = true; v.src = W.base + c.x.id + "-loop.mp4";
+        v.addEventListener("playing", () => v.classList.add("is-on"), { once: true });
+        c.el.querySelector("img").after(v);
+      }
+      if (c.v) want ? c.v.play().catch(() => {}) : c.v.pause();
+    });
   }
-  function placeLongs() {
-    if (!lset) return;
-    row.style.transform = `translate3d(${-(((-loff % lset) + lset) % lset)}px,0,0)`;
-  }
-  lview.addEventListener("pointerdown", (e) => { lmoved = false; if (e.button || !lset) return; ldrag = { x: e.clientX, off: loff, last: e.clientX, t: e.timeStamp }; lvel = 0; });
-  addEventListener("pointermove", (e) => {
-    if (!ldrag) return;
-    const dx = e.clientX - ldrag.x;
-    if (Math.abs(dx) > 6) { lmoved = true; lview.classList.add("is-drag"); }
-    if (lmoved) { loff = ldrag.off + dx; lvel = (e.clientX - ldrag.last) / Math.max(1, e.timeStamp - ldrag.t); ldrag.last = e.clientX; ldrag.t = e.timeStamp; placeLongs(); }
-  });
-  const ldrop = () => { ldrag = null; lview.classList.remove("is-drag"); };
-  addEventListener("pointerup", ldrop); addEventListener("pointercancel", ldrop);
-  // keyboard focus brings the film to the left edge
-  row.addEventListener("focusin", (e) => {
-    const el = e.target.closest(".lcard");
-    if (el && lset && el.matches(":focus-visible")) { loff = -el.offsetLeft + 24; lvel = 0; placeLongs(); }
-    lview.scrollLeft = 0;
-  });
+  new IntersectionObserver(([e]) => { lseen = e.isIntersecting; longLoops(); }).observe(row);
   row.addEventListener("click", (e) => {
-    const el = e.target.closest(".lcard"); if (!el || (lmoved && e.detail !== 0)) return;
+    const el = e.target.closest(".lcard"); if (!el) return;
     const x = longs[el.dataset.i];
     if (pplay) setPhone(false);
     $("#filmScreen").innerHTML = film(x);
     const v = $("#filmScreen video"); v.controls = true; v.setAttribute("aria-label", x.t);
-    film_.showModal(); v.play().catch(() => {});
+    film_.showModal(); longLoops(); v.play().catch(() => {});
   });
   $("#filmClose").addEventListener("click", () => film_.close());
   film_.addEventListener("click", (e) => { if (e.target === film_) film_.close(); });
-  film_.addEventListener("close", () => { const v = $("#filmScreen video"); if (v) { v.pause(); v.removeAttribute("src"); v.load(); } $("#filmScreen").innerHTML = ""; });
+  film_.addEventListener("close", () => { const v = $("#filmScreen video"); if (v) { v.pause(); v.removeAttribute("src"); v.load(); } $("#filmScreen").innerHTML = ""; longLoops(); });
 
   /* ---------- run only while on screen ---------- */
   let seen = false, last = 0;
@@ -211,9 +193,6 @@
       const v = $("#phoneScreen video"), p = v && v.duration ? v.currentTime / v.duration : 0;
       $("#phoneScreen .phone__bar i").style.transform = `scaleX(${p})`;
     }
-    if (lset) {
-      if (!ldrag) { loff += (lvel - (still ? 0 : .05)) * d; lvel *= Math.pow(.995, d); placeLongs(); }
-    }
     requestAnimationFrame(tick);
   }
   function build() {
@@ -225,5 +204,5 @@
     off = 0; vel = 0; buildRing(); buildLongs();
   }
   build();
-  addEventListener("resize", () => { if (reels.length) measure(); if (longs.length > 1) sizeLongs(); });
+  addEventListener("resize", () => { if (reels.length) measure(); });
 })();

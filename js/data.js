@@ -136,7 +136,7 @@ window.TESTIMONIALS = [
 ];
 
 /* The work section. Every item has an id; its files live in WORK.base:
-   <id>.mp4 (full video), <id>.webp (poster), reels also <id>-loop.mp4 (4 s silent loop). d = length in seconds.
+   <id>.mp4 (full video), <id>.webp (poster), <id>-loop.mp4 (short silent loop). d = length in seconds.
    Change base to the video host's address when the files move there. */
 window.WORK = {
   base: "assets/work/",
@@ -159,6 +159,9 @@ window.WORK = {
   longs: [
     { b: "motilal", t: "5 red flags", id: "mo-redflags", d: 675.9 },
     { b: "vested", t: "Why own US stocks", id: "vested-ad", d: 64 },
+    { b: "motilal", t: "Top 5 wedding stocks", id: "mo-wedding", d: 569 },
+    { b: "motilal", t: "5 CDMO stocks", id: "mo-cdmo", d: 575.3 },
+    { b: "vested", t: "How to pick an ETF", id: "vested-etf", d: 416.8 },
     { b: "motilal", t: "5 surprising Q2 results", id: "mo-q2", d: 743.5 }
   ]
 };
