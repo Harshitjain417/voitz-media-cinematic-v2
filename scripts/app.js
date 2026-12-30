@@ -1,5 +1,5 @@
 /* =========================================================
-   Voitz Media: cinematic edition
+   Cliff Media: cinematic edition
    Each scene reads its own scroll progress inside one rAF loop.
    ========================================================= */
 (() => {

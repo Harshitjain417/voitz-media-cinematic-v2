@@ -5,10 +5,10 @@
    ========================================================= */
 
 window.SITE = {
-  name: "Voitz Media",
+  name: "Cliff Media",
   short: "cm",
-  domain: "voitzmedia.studio",
-  email: "hello@voitzmedia.studio",
+  domain: "cliffmedia.studio",
+  email: "hello@cliffmedia.studio",
   bookingUrl: "https://calendly.com/", // your Calendly / Cal.com link
   socials: {
     LinkedIn: "https://linkedin.com/",
