@@ -360,13 +360,23 @@
     // the lamp fades out as "See it in motion" comes up
     const rec = stage.layers.find((l) => l.el.dataset.for === "record"), wk = document.getElementById("work");
     if (rec && wk) rec.el.firstElementChild.style.opacity = clamp((wk.getBoundingClientRect().top - vh * 0.3) / (vh * 0.5)).toFixed(3);
+    // the wall ends in a torn edge that scrolls up: wall above it, the sky and the newspaper man below it
+    const ni = stage.layers.findIndex((l) => l.el.dataset.for === "news");
+    let cut = 0;
+    if (ni > 0) {
+      const t = document.getElementById("newsTear").getBoundingClientRect(), el = stage.layers[ni].el;
+      cut = Math.max(0, t.top + t.height * 0.3);
+      ops[ni] = cut < vh ? 1 : 0;
+      el.style.clipPath = cut > 0 ? `inset(${cut.toFixed(1)}px 0 0 0)` : "none";
+      el.style.setProperty("--np", (1 - Math.pow(clamp(cut / vh), 2)).toFixed(4));
+    }
     let covered = false;
     for (let i = ops.length - 1; i >= 0; i--) {
       const el = stage.layers[i].el;
       const o = covered ? 0 : ops[i];
       el.style.opacity = o.toFixed(3);
       el.style.visibility = o > 0 ? "visible" : "hidden";
-      if (ops[i] >= 0.999) covered = true;
+      if (ops[i] >= 0.999 && !(i === ni && cut > 0)) covered = true;
     }
   }
 
