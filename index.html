@@ -78,14 +78,14 @@
           </div>
         </div>
       </div>
-      <div class="wrap tl" id="workLongs">
-        <h3 class="work__sub">Long-form</h3>
-        <div class="tl__screen" id="tlScreen"></div>
-        <div class="tl__track" id="tlTrack" role="slider" tabindex="0" aria-label="Drag to move through the long-form videos" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-          <div class="tl__clips" id="tlClips"></div>
-          <div class="tl__head" id="tlHead"></div>
-        </div>
+      <div class="longs" id="workLongs">
+        <h3 class="work__sub wrap">Long-form</h3>
+        <div class="longs__view" id="longsView"><div class="longs__row" id="longsRow"></div></div>
       </div>
+      <dialog class="film" id="film" aria-label="Video player">
+        <button type="button" class="film__x" id="filmClose" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button>
+        <div class="film__screen" id="filmScreen"></div>
+      </dialog>
     </section>
 
     <!-- ============ 2. FOG · lost in the feed ============ -->

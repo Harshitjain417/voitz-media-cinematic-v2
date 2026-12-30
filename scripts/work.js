@@ -1,10 +1,9 @@
-/* The work section: curved reels ring + phone player, and the long-form editing timeline */
+/* The work section: curved reels ring + phone player, and the moving long-form row */
 (() => {
   const W = window.WORK, root = document.getElementById("work");
   if (!W || !root) return;
   const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const I = {
     play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 8 5.2z"/></svg>',
@@ -16,7 +15,6 @@
   // posters only at first; a full video is fetched when someone presses play
   const img = (x) => `<img class="wm" src="${file(x, ".webp")}" alt="" loading="lazy" decoding="async" draggable="false" />`;
   const film = (x) => `<video class="wm" src="${file(x, ".mp4")}" poster="${file(x, ".webp")}" preload="none" playsinline></video>`;
-  const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
   /* ---------- tabs ---------- */
   let cur = "all", reels = [], longs = [];
@@ -104,7 +102,7 @@
     $("#phoneScreen").style.cssText = bg(x, open);
     $("#phoneScreen").innerHTML = `${film(x)}<button type="button" class="wplay"></button><span class="phone__cap"><b>${esc(x.t)}</b><span>${brand(x)}</span></span><span class="phone__bar"><i></i></span>`;
     $("#phoneScreen .wplay").addEventListener("click", () => setPhone(!pplay));
-    setTl(false); setPhone(true);
+    setPhone(true);
     $("#phoneScreen video").addEventListener("ended", () => setPhone(false));
   }
   function setPhone(on) {
@@ -142,74 +140,64 @@
     else if (ring.contains(document.activeElement) && e.key === "ArrowLeft") go(-1);
   });
 
-  /* ---------- timeline ---------- */
-  const screen = $("#tlScreen"), track = $("#tlTrack"), clipsEl = $("#tlClips"), head = $("#tlHead");
-  let clips = [], li = -1, lt = 0, lplay = false, scrub = false;
-  // the short ads still need a clip wide enough to grab, so widths follow the square root of the length
-  function wave(seed) {
-    let d = "", s = seed * 7919 + 11;
-    for (let i = 0; i < 90; i++) { s = (s * 16807) % 2147483647; const h = 4 + (s / 2147483647) * 26 * (.55 + .45 * Math.sin(i * .35 + seed)); d += `M${i * 2 + 1} ${17 - h / 2}v${h.toFixed(1)}`; }
-    return `<svg viewBox="0 0 180 34" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" stroke="currentColor" stroke-width="1" fill="none"/></svg>`;
+  /* ---------- long-form: a row that never stops moving ---------- */
+  const lview = $("#longsView"), row = $("#longsRow"), film_ = $("#film");
+  let loff = 0, lvel = 0, ldrag = null, lmoved = false, lset = 0;
+  function buildLongs() {
+    lset = 0; loff = 0; lvel = 0; row.style.transform = "";
+    const solo = longs.length === 1;
+    row.classList.toggle("is-solo", solo); row.classList.toggle("wrap", solo);
+    if (!longs.length) { row.innerHTML = ""; return; }
+    // enough copies to fill a very wide screen while one full set slides out
+    const n = solo ? 1 : longs.length * (1 + Math.ceil(9 / longs.length));
+    row.innerHTML = Array.from({ length: n }, (_, i) => {
+      const k = i % longs.length, x = longs[k];
+      return `<button type="button" class="lcard" data-i="${k}" style="${bg(x, k)}"${i >= longs.length ? ' tabindex="-1" aria-hidden="true"' : ""}>${img(x)}<span class="rcard__p">${I.play}</span><span class="lcard__t"><span>${brand(x)}</span><b>${esc(x.t)}</b></span></button>`;
+    }).join("");
+    if (!solo) sizeLongs();
   }
-  function buildTl() {
-    if (!longs.length) { clips = []; return; }
-    clipsEl.innerHTML = longs.map((x, i) => `<div class="tl__clip" style="flex:${Math.sqrt(x.d).toFixed(2)} 1 0;${bg(x, i)} url(${file(x, "-strip.webp")}) 0 50% / auto 100%"><span>${esc(x.t)}</span>${wave(i + 1)}</div>`).join("");
-    clips = [...clipsEl.children];
-    li = -1; show(0, 0);
+  // width of one full set of films, so the jump back is invisible
+  function sizeLongs() {
+    const a = row.children[0], b = row.children[longs.length];
+    lset = a && b ? b.offsetLeft - a.offsetLeft : 0; placeLongs();
   }
-  function show(i, t) {
-    lt = t;
-    if (i !== li) {
-      li = i; const x = longs[i];
-      screen.style.cssText = bg(x, i);
-      screen.innerHTML = `${film(x)}<button type="button" class="wplay"></button><span class="tl__cap"><b>${esc(x.t)}</b><span>${brand(x)}</span></span><span class="tl__time"></span>`;
-      const v = $("#tlScreen video");
-      // the picture follows the playhead even if it was moved before the file was ready
-      v.addEventListener("loadedmetadata", () => { if (lt > .1) v.currentTime = (lt / x.d) * v.duration; });
-      $("#tlScreen .wplay").addEventListener("click", () => setTl(!lplay));
-      clips.forEach((c, j) => c.classList.toggle("is-on", j === i));
-      track.setAttribute("aria-valuetext", x.t);
-      setTl(lplay);
-    } else if (!t) { const v = $("#tlScreen video"); if (v.duration) v.currentTime = 0; if (lplay) v.play().catch(() => {}); }
-    paint();
+  function placeLongs() {
+    if (!lset) return;
+    row.style.transform = `translate3d(${-(((-loff % lset) + lset) % lset)}px,0,0)`;
   }
-  function setTl(on) {
-    lplay = on;
-    const b = $("#tlScreen .wplay"), v = $("#tlScreen video"); if (!b) return;
-    screen.classList.toggle("is-playing", on); b.innerHTML = on ? I.pause : I.play; b.setAttribute("aria-label", on ? "Pause" : "Play");
-    if (v) on ? v.play().catch(() => {}) : v.pause();
-  }
-  let pos = 0;
-  function paint() {
-    const c = clips[li], x = longs[li]; if (!c) return;
-    pos = c.offsetLeft + (lt / x.d) * c.offsetWidth;
-    head.style.transform = `translateX(${pos}px)`;
-    $("#tlScreen .tl__time").textContent = `${mmss(lt)} / ${mmss(x.d)}`;
-    track.setAttribute("aria-valuenow", Math.round((pos / clipsEl.offsetWidth) * 100));
-  }
-  function seek(px) {
-    px = clamp(px, 0, clipsEl.offsetWidth - 1);
-    let i = clips.findIndex((c) => px < c.offsetLeft + c.offsetWidth + 4); if (i < 0) i = clips.length - 1;
-    const c = clips[i]; show(i, clamp((px - c.offsetLeft) / c.offsetWidth, 0, .999) * longs[i].d);
-    const v = $("#tlScreen video"); if (v.duration) v.currentTime = (lt / longs[i].d) * v.duration; else if (v.preload === "none") { v.preload = "metadata"; v.load(); if (lplay) v.play().catch(() => {}); }
-  }
-  const at = (e) => e.clientX - clipsEl.getBoundingClientRect().left;
-  track.addEventListener("pointerdown", (e) => { if (e.button) return; scrub = true; track.setPointerCapture(e.pointerId); seek(at(e)); });
-  track.addEventListener("pointermove", (e) => scrub && seek(at(e)));
-  ["pointerup", "pointercancel", "lostpointercapture"].forEach((n) => track.addEventListener(n, () => (scrub = false)));
-  track.addEventListener("keydown", (e) => {
-    const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
-    if (d) { e.preventDefault(); seek(pos + d * clipsEl.offsetWidth * .02); }
-    if (e.key === "Home") { e.preventDefault(); seek(0); } if (e.key === "End") { e.preventDefault(); seek(1e6); }
-    if (e.key === " ") { e.preventDefault(); setTl(!lplay); }
+  lview.addEventListener("pointerdown", (e) => { lmoved = false; if (e.button || !lset) return; ldrag = { x: e.clientX, off: loff, last: e.clientX, t: e.timeStamp }; lvel = 0; });
+  addEventListener("pointermove", (e) => {
+    if (!ldrag) return;
+    const dx = e.clientX - ldrag.x;
+    if (Math.abs(dx) > 6) { lmoved = true; lview.classList.add("is-drag"); }
+    if (lmoved) { loff = ldrag.off + dx; lvel = (e.clientX - ldrag.last) / Math.max(1, e.timeStamp - ldrag.t); ldrag.last = e.clientX; ldrag.t = e.timeStamp; placeLongs(); }
   });
+  const ldrop = () => { ldrag = null; lview.classList.remove("is-drag"); };
+  addEventListener("pointerup", ldrop); addEventListener("pointercancel", ldrop);
+  // keyboard focus brings the film to the left edge
+  row.addEventListener("focusin", (e) => {
+    const el = e.target.closest(".lcard");
+    if (el && lset && el.matches(":focus-visible")) { loff = -el.offsetLeft + 24; lvel = 0; placeLongs(); }
+    lview.scrollLeft = 0;
+  });
+  row.addEventListener("click", (e) => {
+    const el = e.target.closest(".lcard"); if (!el || (lmoved && e.detail !== 0)) return;
+    const x = longs[el.dataset.i];
+    if (pplay) setPhone(false);
+    $("#filmScreen").innerHTML = film(x);
+    const v = $("#filmScreen video"); v.controls = true; v.setAttribute("aria-label", x.t);
+    film_.showModal(); v.play().catch(() => {});
+  });
+  $("#filmClose").addEventListener("click", () => film_.close());
+  film_.addEventListener("click", (e) => { if (e.target === film_) film_.close(); });
+  film_.addEventListener("close", () => { const v = $("#filmScreen video"); if (v) { v.pause(); v.removeAttribute("src"); v.load(); } $("#filmScreen").innerHTML = ""; });
 
   /* ---------- run only while on screen ---------- */
   let seen = false, last = 0;
   new IntersectionObserver(([e]) => {
     const was = seen; seen = e.isIntersecting;
     if (seen && !was) { last = performance.now(); requestAnimationFrame(tick); }
-    if (!seen) { if (pplay) setPhone(false); setTl(false); }
+    if (!seen && pplay) setPhone(false);
   }).observe(root);
   function tick(now) {
     if (!seen) return;
@@ -223,10 +211,8 @@
       const v = $("#phoneScreen video"), p = v && v.duration ? v.currentTime / v.duration : 0;
       $("#phoneScreen .phone__bar i").style.transform = `scaleX(${p})`;
     }
-    if (lplay && !scrub && clips.length) {
-      const v = $("#tlScreen video"), x = longs[li];
-      if (v.ended) show((li + 1) % longs.length, 0);
-      else if (v.duration && !v.seeking) { lt = (v.currentTime / v.duration) * x.d; paint(); }
+    if (lset) {
+      if (!ldrag) { loff += (lvel - (still ? 0 : .05)) * d; lvel *= Math.pow(.995, d); placeLongs(); }
     }
     requestAnimationFrame(tick);
   }
@@ -236,8 +222,8 @@
     const f = (x) => cur === "all" || x.b === cur;
     reels = W.reels.filter(f); longs = W.longs.filter(f);
     $("#workReels").hidden = !reels.length; $("#workLongs").hidden = !longs.length;
-    off = 0; vel = 0; buildRing(); buildTl();
+    off = 0; vel = 0; buildRing(); buildLongs();
   }
   build();
-  addEventListener("resize", () => { if (reels.length) measure(); if (longs.length) paint(); });
+  addEventListener("resize", () => { if (reels.length) measure(); if (longs.length > 1) sizeLongs(); });
 })();

@@ -136,8 +136,7 @@ window.TESTIMONIALS = [
 ];
 
 /* The work section. Every item has an id; its files live in WORK.base:
-   <id>.mp4 (full video), <id>.webp (poster), reels also <id>-loop.mp4 (4 s hover preview),
-   long-form also <id>-strip.webp (frames for the timeline). d = length in seconds.
+   <id>.mp4 (full video), <id>.webp (poster), reels also <id>-loop.mp4 (4 s silent loop). d = length in seconds.
    Change base to the video host's address when the files move there. */
 window.WORK = {
   base: "assets/work/",
